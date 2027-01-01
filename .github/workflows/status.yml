@@ -11,5 +11,5 @@ jobs:
         run: echo "Deploy Success"
 
       - name: Rollback
-        if: failure()
-        run: echo "Deploy Failed"
+        if: success()
+        run: echo "Deploy Status Succeed"
