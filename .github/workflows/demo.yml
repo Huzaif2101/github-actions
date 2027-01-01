@@ -10,7 +10,7 @@ jobs:
 
       steps:
        - name: Checkout branch
-         if: github.ref == 'refs/heads/main'        
-         run: echo "APP DEPLOYED ON MAIN"
+         if: github.ref == 'refs/heads/master'        
+         run: echo "APP NOT DEPLOYED ON MAIN"
 
        
