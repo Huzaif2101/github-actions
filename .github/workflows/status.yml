@@ -8,8 +8,8 @@ jobs:
 
     steps:
       - name: Deploy
-        run: echo "Deploy Success"
+        run: npm install
 
       - name: Rollback
-        if: success()
+        if: always()
         run: echo "Deploy Status Succeed"
