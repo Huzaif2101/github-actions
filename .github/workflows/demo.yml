@@ -9,9 +9,8 @@ jobs:
       runs-on: ubuntu-latest
 
       steps:
-
        - name: Checkout branch
-         if: github.ref == '/refs/heads/main'        
-         run: echo APP DEPLOYED ON MAIN
+         if: github.ref == 'refs/heads/main'        
+         run: echo "APP DEPLOYED ON MAIN"
 
        
