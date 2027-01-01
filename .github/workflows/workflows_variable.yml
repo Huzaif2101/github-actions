@@ -1,0 +1,16 @@
+name: workflow-variable
+
+on:
+  workflow_dispatch:
+  env:
+  cloud: aws
+
+jobs:
+  greeting_job:
+   runs-on:
+     ubuntu-latest 
+  env:
+       greeting: hello!!1
+    steps:
+    name:"Workflows is running" 
+  run: echo "$geeting my name is $first_name I am using $cloud"
