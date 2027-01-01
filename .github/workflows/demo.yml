@@ -1,7 +1,7 @@
-name: ManualWorkflow
+name: Conditional-pipeline
 
 on: 
-  workflow_dispatch: 
+  push:  
 
 jobs:
     build:
@@ -10,14 +10,8 @@ jobs:
 
       steps:
 
-       - name: Checkout Code
-         uses: actions/checkout@v4
+       - name: Checkout branch
+         if: github.ref == '/refs/heads/main'        
+         run: echo "APP DEPLOYED ON MAIN"
 
-       - name: Install Dependencies
-         run: npm install
-
-       - name: Build Application
-         run: npm run build
-
-       - name: Run Tests
-         run: npm test
+       
