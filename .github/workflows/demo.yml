@@ -12,6 +12,6 @@ jobs:
 
        - name: Checkout branch
          if: github.ref == '/refs/heads/main'        
-         run: echo "APP DEPLOYED ON MAIN"
+         run: echo APP DEPLOYED ON MAIN
 
        
