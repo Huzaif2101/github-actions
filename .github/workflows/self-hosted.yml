@@ -1,0 +1,14 @@
+name: Self Hosted Pipeline
+
+on: push
+
+jobs:
+  build:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Build
+        run: echo "Running on my own machine"
