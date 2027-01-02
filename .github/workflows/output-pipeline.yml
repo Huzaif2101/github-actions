@@ -1,0 +1,25 @@
+name: Job Output Example
+
+on: 
+ push:
+ workflow_dispatch:
+  
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    outputs:
+      build_status: ${{ steps.build_step.outputs.status }}
+
+    steps:
+      - name: Generate Status
+        id: build_step
+        run: echo "status=success" >> "$GITHUB_OUTPUT"
+
+  test:
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Read Build Status
+        run: echo "${{ needs.build.outputs.build_status }}"
