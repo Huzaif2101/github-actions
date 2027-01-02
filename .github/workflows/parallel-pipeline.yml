@@ -1,23 +1,23 @@
-name: Sequential Pipeline
+name: Parallel Pipeline
 
 on: 
-push
-workflow_upload
+push:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Building application"
+      - name: Build
+        run: echo "Building application"
 
   test:
     runs-on: ubuntu-latest
-    needs: build
     steps:
-      - run: echo "Testing application"
+      - name: Test
+        run: echo "Testing application"
 
-  deploy:
+  security:
     runs-on: ubuntu-latest
-    needs: test
     steps:
-      - run: echo "Deploying application"
+      - name: Security Scan
+        run: echo "Scanning application"
