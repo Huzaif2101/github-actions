@@ -1,0 +1,32 @@
+name: Input Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Select environment'
+        required: true
+        type: choice
+        options:
+          - dev
+          - staging
+          - production
+
+      version:
+        description: 'Application version'
+        required: true
+        type: string
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display inputs
+        run: |
+          echo "Environment: ${{ inputs.environment }}"
+          echo "Version: ${{ inputs.version }}"
+
+      - name: Deploy application
+        run: |
+          echo "Deploying version ${{ inputs.version }} to ${{ inputs.environment }}"
