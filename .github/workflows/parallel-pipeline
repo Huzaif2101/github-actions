@@ -1,0 +1,9 @@
+name:parallel-pipeline
+
+on:
+ push:
+  branch:
+  - main
+ workflow_dispatch:
+
+
