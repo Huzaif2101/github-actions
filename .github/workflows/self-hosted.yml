@@ -1,6 +1,9 @@
 name: Self Hosted Pipeline
 
-on: push
+on: 
+  push:
+  workflow_dispatch:
+  
 
 jobs:
   build:
